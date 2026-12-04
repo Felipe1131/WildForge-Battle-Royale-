@@ -1,0 +1,27 @@
+# Godot 4
+.godot/
+**/.godot/
+*.translation
+
+# Builds e exports
+build/
+dist/
+*.pck
+*.exe
+*.zip
+*.apk
+*.aab
+
+# Logs e temporarios
+*.log
+*.tmp
+workbench/tmp/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editores (config local)
+.vscode/
+.idea/
