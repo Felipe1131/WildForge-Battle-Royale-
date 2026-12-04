@@ -1,27 +1,29 @@
 # HG Royale (codinome)
 
-Battle royale inspirado no **Hunger Games do Minecraft antigo**: mapa blocoso,
-loot pelo chão, zona que fecha e um único sobrevivente (ou time).
+Battle royale 3D inspirado no **Hunger Games do Minecraft antigo**: arena
+blocosa, loot no chão, zona que fecha e um único sobrevivente (ou time).
 
-> **Estado:** pré-produção. Ainda não há código de jogo; a prioridade agora é
-> manter contexto e decisões registrados para vários agentes/harnesses.
+> **Estado:** fase 1 do protótipo, jogável em primeira pessoa. O projeto Godot
+> existe fora deste repositório e será integrado em `game/` quando o acesso ao
+> remoto for resolvido. Veja `plans/active/`.
 
 ## Stack
 
 - **Godot 4.7.2** — instalada em `C:\Users\Melissa\Downloads\Godot-4.7.2`
 - **Git local** — branch principal `main`
+- **Remoto:** <https://github.com/Felipe1131/WildForge-Battle-Royale->
 
 ## Estrutura
 
 ```text
 AGENTS.md          protocolo canônico (leia primeiro)
 CLAUDE.md          atalho para harnesses Claude
-docs/              visão, decisões e contexto do projeto
+docs/              visão, estado e decisões do projeto
 agents/            memória de cada agente (AGENT, HANDOFF, HISTORY, MEMORY)
 plans/active/      planos em execução
 plans/done/        planos concluídos
-workbench/         rascunhos e artefatos em desenvolvimento
-game/              projeto Godot (ainda vazio)
+workbench/         rascunhos, inspeções e artefatos em desenvolvimento
+game/              projeto Godot (a integrar)
 ```
 
 ## Por onde começar

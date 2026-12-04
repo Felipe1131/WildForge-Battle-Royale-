@@ -6,11 +6,15 @@ existe se estiver escrito aqui dentro.
 
 ## Projeto
 
-- **Jogo:** battle royale inspirado no Hunger Games do Minecraft antigo.
+- **Jogo:** battle royale 3D inspirado no Hunger Games do Minecraft antigo.
 - **Engine:** Godot 4.7.2 (instalada em `C:\Users\Melissa\Downloads\Godot-4.7.2`).
-- **Estado:** pré-produção. Nenhum sistema de jogo implementado.
-- **Visão e decisões em aberto:** `docs/project.md`.
-- **Código do jogo:** `game/` (projeto Godot).
+- **Estado:** fase 1 do protótipo (FPS 3D), ainda fora deste repositório.
+- **Visão, estado e decisões:** `docs/project.md`.
+- **Código atual:** `C:\Users\Melissa\.gemini\antigravity\scratch\HardcoreRoyale3D`
+  (a integrar em `game/` — ver plano ativo).
+- **Remoto:** <https://github.com/Felipe1131/WildForge-Battle-Royale->.
+- **Assets:** o usuário criará em breve (Forge2D); aguardar aviso antes de gerar
+  ou substituir assets.
 
 ## Hierarquia
 
