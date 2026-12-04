@@ -13,6 +13,9 @@ com **espada de madeira**, e finalizar os assets no **Forge2D**.
 ## Contexto
 
 - O usuário vai criar os assets em breve e avisar antes da integração.
+- Pasta `assets/` criada no projeto em 2026-12-04, com `characters/`,
+  `weapons/`, `environment/`, `props/`, `textures/`, `materials/`, `audio/`,
+  `ui/` e `raw/` (incluindo `raw/forge2d/`). Convenções em `assets/README.md`.
 - O protótipo atual já tem um braço blocky em primeira pessoa e uma espada de
   madeira feita de caixas.
 - O NPC arqueiro também é blocky.
