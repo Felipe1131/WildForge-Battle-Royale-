@@ -12,3 +12,8 @@
 - O usuário criará assets em breve (Forge2D) e avisará.
 - Preferência do usuário: documentação simples, sem burocracia.
 - Git local com Conventional Commits; identidade local `Melissa <melissa@local>`.
+- Mundo minerável usa `MultiMesh` por tipo + um `StaticBody3D`; drops vão direto
+  ao inventário e o bloco não quebra se o item não couber.
+- Craft 2×2: receitas moldadas (mesa) e sem forma (elixir); clique direito
+  divide pilhas (pega metade / coloca 1 item).
+- Testes desativam áudio (`Sfx.enabled = false`) para não vazar `AudioStream`.
