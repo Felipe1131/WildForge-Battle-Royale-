@@ -17,6 +17,12 @@ dist/
 *.tmp
 workbench/tmp/
 
+# Artefatos locais dos testes do Godot
+game/test_out.txt
+game/test_verbose.txt
+game/visual_out.txt
+game/tests/out/
+
 # Sistema
 Thumbs.db
 desktop.ini
