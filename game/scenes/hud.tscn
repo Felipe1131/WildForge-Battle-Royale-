@@ -1,0 +1,295 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
+bg_color = Color(0.15, 0.05, 0.05, 0.85)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05, 0.05, 0.05, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.82, 0.18, 0.22, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="FlashRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0, 0, 0)
+
+[node name="HelpHint" type="Label" parent="."]
+offset_left = 14.0
+offset_top = 12.0
+offset_right = 620.0
+offset_bottom = 66.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 13
+text = "WASD: Mover | Espaço: Pular | Esq: Atacar / Coletar | Dir: Usar Elixir (+15 HP)
+1-9 / Scroll: Hotbar | E ou Tab: Inventário & Craft | F: Coletar"
+
+[node name="Crosshair" type="ColorRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.85)
+
+[node name="CenterUI" type="VBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = 24.0
+offset_right = 220.0
+offset_bottom = 94.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="InteractLabel" type="Label" parent="CenterUI"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="CenterUI"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 1, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="BottomUI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -140.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BottomUI"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -310.0
+offset_top = -125.0
+offset_right = 310.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 6
+
+[node name="SelectedItemLabel" type="Label" parent="BottomUI/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 14
+text = "Espada de Madeira (x1)"
+horizontal_alignment = 1
+
+[node name="HealthBarContainer" type="Control" parent="BottomUI/VBoxContainer"]
+custom_minimum_size = Vector2(360, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="HealthBar" type="ProgressBar" parent="BottomUI/VBoxContainer/HealthBarContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+value = 100.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="BottomUI/VBoxContainer/HealthBarContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 13
+text = "100 / 100 HP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HotbarContainer" type="HBoxContainer" parent="BottomUI/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 6
+
+[node name="InventoryOverlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.58)
+
+[node name="Panel" type="PanelContainer" parent="InventoryOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -195.0
+offset_right = 450.0
+offset_bottom = 195.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="InventoryOverlay/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="HBox" type="HBoxContainer" parent="InventoryOverlay/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="LeftCol" type="VBoxContainer" parent="InventoryOverlay/Panel/Margin/HBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="InvTitle" type="Label" parent="InventoryOverlay/Panel/Margin/HBox/LeftCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Inventário (clique em 2 slots para mover)"
+
+[node name="BackpackGrid" type="GridContainer" parent="InventoryOverlay/Panel/Margin/HBox/LeftCol"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 9
+
+[node name="HotbarTitle" type="Label" parent="InventoryOverlay/Panel/Margin/HBox/LeftCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Hotbar (Teclas 1 - 9)"
+
+[node name="InvHotbarGrid" type="GridContainer" parent="InventoryOverlay/Panel/Margin/HBox/LeftCol"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 9
+
+[node name="RightCol" type="VBoxContainer" parent="InventoryOverlay/Panel/Margin/HBox"]
+custom_minimum_size = Vector2(235, 0)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="CraftTitle" type="Label" parent="InventoryOverlay/Panel/Margin/HBox/RightCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Craft: Elixir Vital"
+
+[node name="RecipeDesc" type="Label" parent="InventoryOverlay/Panel/Margin/HBox/RightCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Misture os 2 ingredientes para criar 1 Elixir Vital (+15 HP):"
+autowrap_mode = 2
+
+[node name="IngredientsBox" type="VBoxContainer" parent="InventoryOverlay/Panel/Margin/HBox/RightCol"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="FungoCountLabel" type="Label" parent="InventoryOverlay/Panel/Margin/HBox/RightCol/IngredientsBox"]
+layout_mode = 2
+text = "• Fungo Curativo: 0 / 1"
+
+[node name="EssenciaCountLabel" type="Label" parent="InventoryOverlay/Panel/Margin/HBox/RightCol/IngredientsBox"]
+layout_mode = 2
+text = "• Essência Azul: 0 / 1"
+
+[node name="CraftButton" type="Button" parent="InventoryOverlay/Panel/Margin/HBox/RightCol"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Craftar Elixir Vital (+15 HP)"
+
+[node name="CraftFeedbackLabel" type="Label" parent="InventoryOverlay/Panel/Margin/HBox/RightCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.95, 1, 1)
+text = ""
+autowrap_mode = 2
+
+[node name="DeathOverlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.35, 0, 0, 0.68)
+
+[node name="VBox" type="VBoxContainer" parent="DeathOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -65.0
+offset_right = 160.0
+offset_bottom = 65.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="DeathTitle" type="Label" parent="DeathOverlay/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "VOCÊ MORREU!"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="DeathOverlay/VBox"]
+custom_minimum_size = Vector2(200, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Reiniciar Teste (R)"
