@@ -4,8 +4,7 @@ Battle royale 3D inspirado no **Hunger Games do Minecraft antigo**: arena
 blocosa, loot no chão, zona que fecha e um único sobrevivente (ou time).
 
 > **Estado:** fase 1 do protótipo, jogável em primeira pessoa. O projeto Godot
-> existe fora deste repositório e será integrado em `game/` quando o acesso ao
-> remoto for resolvido. Veja `plans/active/`.
+> está em `game/`. Veja `plans/active/`.
 
 ## Stack
 
@@ -23,7 +22,7 @@ agents/            memória de cada agente (AGENT, HANDOFF, HISTORY, MEMORY)
 plans/active/      planos em execução
 plans/done/        planos concluídos
 workbench/         rascunhos, inspeções e artefatos em desenvolvimento
-game/              projeto Godot (a integrar)
+game/              projeto Godot (abrir game/project.godot)
 ```
 
 ## Por onde começar

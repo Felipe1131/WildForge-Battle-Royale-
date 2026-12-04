@@ -4,7 +4,9 @@
 - Godot 4.7.2 fica em `C:\Users\Melissa\Downloads\Godot-4.7.2`.
 - O projeto Godot agora vive em `game/` (original em
   `C:\Users\Melissa\.gemini\antigravity\scratch\HardcoreRoyale3D`).
-- Remoto: `https://github.com/Felipe1131/WildForge-Battle-Royale-` (público desde 2026-12-04; push exige credencial).
+- Remoto: `https://github.com/Felipe1131/WildForge-Battle-Royale-` (público; `main` publicado).
+- Push autenticado via PAT salvo no Git Credential Manager; o token não está no repo.
+- `credential.username = Felipe1131` configurado no repo para o GCM achar a senha.
 - Referência: Hunger Games do Minecraft antigo (arena blocosa, loot, zona).
 - Direção de arte: personagem Roblox blocky com espada de madeira.
 - O usuário criará assets em breve (Forge2D) e avisará.
