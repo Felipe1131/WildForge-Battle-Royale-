@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
 
@@ -21,6 +21,18 @@ corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.11, 0.11, 0.13, 0.97)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.55, 0.45, 0.28, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_hud")
 
@@ -35,14 +47,14 @@ color = Color(1, 0, 0, 0)
 
 [node name="HelpHint" type="Label" parent="."]
 offset_left = 14.0
-offset_top = 12.0
-offset_right = 620.0
-offset_bottom = 66.0
+offset_top = 10.0
+offset_right = 760.0
+offset_bottom = 56.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 13
-text = "WASD: Mover | Espaço: Pular | Esq: Atacar / Coletar | Dir: Usar Elixir (+15 HP)
-1-9 / Scroll: Hotbar | E ou Tab: Inventário & Craft | F: Coletar"
+text = "WASD: mover | Espaço: pular | Shift: dash | Esq: minerar/atacar | Dir: usar item
+E: inventário | F3: câmera | F: coletar | 1-9 / Scroll: hotbar | Dir no inventário: 1 item/meio"
 
 [node name="Crosshair" type="ColorRect" parent="."]
 anchors_preset = 8
@@ -65,10 +77,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -220.0
-offset_top = 24.0
-offset_right = 220.0
-offset_bottom = 94.0
+offset_left = -240.0
+offset_top = 26.0
+offset_right = 240.0
+offset_bottom = 96.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -95,7 +107,7 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -140.0
+offset_top = -150.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
@@ -107,9 +119,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -310.0
-offset_top = -125.0
-offset_right = 310.0
+offset_left = -320.0
+offset_top = -138.0
+offset_right = 320.0
 offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 0
@@ -166,7 +178,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.58)
+color = Color(0, 0, 0, 0.62)
 
 [node name="Panel" type="PanelContainer" parent="InventoryOverlay"]
 layout_mode = 1
@@ -175,88 +187,140 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -450.0
-offset_top = -195.0
-offset_right = 450.0
-offset_bottom = 195.0
+offset_left = -470.0
+offset_top = -285.0
+offset_right = 470.0
+offset_bottom = 285.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="Margin" type="MarginContainer" parent="InventoryOverlay/Panel"]
 layout_mode = 2
-theme_override_constants/margin_left = 18
-theme_override_constants/margin_right = 18
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_right = 22
 theme_override_constants/margin_top = 18
-theme_override_constants/margin_bottom = 18
+theme_override_constants/margin_bottom = 16
 
-[node name="HBox" type="HBoxContainer" parent="InventoryOverlay/Panel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="InventoryOverlay/Panel/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 26
+theme_override_constants/separation = 12
 
-[node name="LeftCol" type="VBoxContainer" parent="InventoryOverlay/Panel/Margin/HBox"]
+[node name="Title" type="Label" parent="InventoryOverlay/Panel/Margin/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_font_sizes/font_size = 22
+text = "Inventário"
 
-[node name="InvTitle" type="Label" parent="InventoryOverlay/Panel/Margin/HBox/LeftCol"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "Inventário (clique em 2 slots para mover)"
-
-[node name="BackpackGrid" type="GridContainer" parent="InventoryOverlay/Panel/Margin/HBox/LeftCol"]
-layout_mode = 2
-theme_override_constants/h_separation = 6
-theme_override_constants/v_separation = 6
-columns = 9
-
-[node name="HotbarTitle" type="Label" parent="InventoryOverlay/Panel/Margin/HBox/LeftCol"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 14
-text = "Hotbar (Teclas 1 - 9)"
-
-[node name="InvHotbarGrid" type="GridContainer" parent="InventoryOverlay/Panel/Margin/HBox/LeftCol"]
-layout_mode = 2
-theme_override_constants/h_separation = 6
-theme_override_constants/v_separation = 6
-columns = 9
-
-[node name="RightCol" type="VBoxContainer" parent="InventoryOverlay/Panel/Margin/HBox"]
-custom_minimum_size = Vector2(235, 0)
+[node name="CraftSection" type="HBoxContainer" parent="InventoryOverlay/Panel/Margin/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="CraftTitle" type="Label" parent="InventoryOverlay/Panel/Margin/HBox/RightCol"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "Craft: Elixir Vital"
-
-[node name="RecipeDesc" type="Label" parent="InventoryOverlay/Panel/Margin/HBox/RightCol"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 13
-text = "Misture os 2 ingredientes para criar 1 Elixir Vital (+15 HP):"
-autowrap_mode = 2
-
-[node name="IngredientsBox" type="VBoxContainer" parent="InventoryOverlay/Panel/Margin/HBox/RightCol"]
+[node name="CraftBlock" type="VBoxContainer" parent="InventoryOverlay/Panel/Margin/VBox/CraftSection"]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="FungoCountLabel" type="Label" parent="InventoryOverlay/Panel/Margin/HBox/RightCol/IngredientsBox"]
+[node name="CraftTitle" type="Label" parent="InventoryOverlay/Panel/Margin/VBox/CraftSection/CraftBlock"]
 layout_mode = 2
-text = "• Fungo Curativo: 0 / 1"
+theme_override_font_sizes/font_size = 18
+text = "Fabricação 2x2"
 
-[node name="EssenciaCountLabel" type="Label" parent="InventoryOverlay/Panel/Margin/HBox/RightCol/IngredientsBox"]
+[node name="CraftGrid" type="GridContainer" parent="InventoryOverlay/Panel/Margin/VBox/CraftSection/CraftBlock"]
 layout_mode = 2
-text = "• Essência Azul: 0 / 1"
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 2
 
-[node name="CraftButton" type="Button" parent="InventoryOverlay/Panel/Margin/HBox/RightCol"]
-custom_minimum_size = Vector2(0, 44)
+[node name="ArrowLabel" type="Label" parent="InventoryOverlay/Panel/Margin/VBox/CraftSection"]
 layout_mode = 2
-text = "Craftar Elixir Vital (+15 HP)"
+theme_override_colors/font_color = Color(0.95, 0.9, 0.7, 1)
+theme_override_font_sizes/font_size = 26
+text = "➜"
+vertical_alignment = 1
 
-[node name="CraftFeedbackLabel" type="Label" parent="InventoryOverlay/Panel/Margin/HBox/RightCol"]
+[node name="ResultSlot" type="PanelContainer" parent="InventoryOverlay/Panel/Margin/VBox/CraftSection"]
+custom_minimum_size = Vector2(62, 62)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.4, 0.95, 1, 1)
-text = ""
+
+[node name="CraftHint" type="VBoxContainer" parent="InventoryOverlay/Panel/Margin/VBox/CraftSection"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="HintTitle" type="Label" parent="InventoryOverlay/Panel/Margin/VBox/CraftSection/CraftHint"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.78, 0.7, 1)
+theme_override_font_sizes/font_size = 13
+text = "Resultado: arraste os materiais para os 4 quadrados"
+
+[node name="CraftFeedbackLabel" type="Label" parent="InventoryOverlay/Panel/Margin/VBox/CraftSection/CraftHint"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 13
 autowrap_mode = 2
+
+[node name="HBox" type="HBoxContainer" parent="InventoryOverlay/Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 28
+
+[node name="LeftCol" type="VBoxContainer" parent="InventoryOverlay/Panel/Margin/VBox/HBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BackpackTitle" type="Label" parent="InventoryOverlay/Panel/Margin/VBox/HBox/LeftCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.78, 0.7, 1)
+theme_override_font_sizes/font_size = 13
+text = "Mochila — esq: pegar/soltar | dir: 1 item/metade"
+
+[node name="BackpackGrid" type="GridContainer" parent="InventoryOverlay/Panel/Margin/VBox/HBox/LeftCol"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 9
+
+[node name="HotbarTitle" type="Label" parent="InventoryOverlay/Panel/Margin/VBox/HBox/LeftCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.78, 0.7, 1)
+theme_override_font_sizes/font_size = 13
+text = "Hotbar (teclas 1 - 9)"
+
+[node name="InvHotbarGrid" type="GridContainer" parent="InventoryOverlay/Panel/Margin/VBox/HBox/LeftCol"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 9
+
+[node name="RightCol" type="VBoxContainer" parent="InventoryOverlay/Panel/Margin/VBox/HBox"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RecipeTitle" type="Label" parent="InventoryOverlay/Panel/Margin/VBox/HBox/RightCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.78, 0.7, 1)
+theme_override_font_sizes/font_size = 13
+text = "Receitas"
+
+[node name="RecipeList" type="VBoxContainer" parent="InventoryOverlay/Panel/Margin/VBox/HBox/RightCol"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Footer" type="Label" parent="InventoryOverlay/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.65, 0.68, 1)
+theme_override_font_sizes/font_size = 12
+text = "E ou Esc: fechar  |  o mundo continua rodando enquanto o inventário está aberto"
+horizontal_alignment = 1
+
+[node name="CursorItem" type="PanelContainer" parent="."]
+visible = false
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 48.0
+offset_bottom = 48.0
+mouse_filter = 2
 
 [node name="DeathOverlay" type="ColorRect" parent="."]
 visible = false

@@ -12,6 +12,7 @@ var timer := 0.0
 
 
 func _ready() -> void:
+	add_to_group("protected_above")
 	_update_visual()
 
 

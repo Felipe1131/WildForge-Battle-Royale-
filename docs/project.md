@@ -14,16 +14,27 @@ loot no chão, zona que fecha e um vencedor.
 
 ## Estado atual (2026-12-04)
 
-- **Fase 1 do protótipo**, jogável em primeira pessoa.
-- Código integrado em `game/` (commit `38fe8a9`); Godot headless roda 120
-  frames sem erro de script.
+- **Fase 1 do protótipo**, jogável em primeira pessoa, com mundo minerável.
+- Código integrado em `game/`; Godot headless sobe limpo e a suíte de
+  integração passa **85 verificações, 0 falhas**.
 - Godot 4.7.2, 3D, renderer GL Compatibility, 1280×720.
-- Arena 40×40 com muros de pedra, 3 árvores blocosas e 6 coletáveis.
-- Player: movimentação, pulo, corrida, câmera em primeira pessoa, espada de
-  madeira, 27 slots, hotbar, crafting e morte/reinício.
+- Arena 40×40 com muros de pedra e mundo de blocos (`BlockWorld`) com chão,
+  pedra e árvores de tronco/folhas geradas por `MultiMesh`.
+- Player: movimentação, pulo, dash (Shift, recarga 1,8 s), câmera em primeira
+  e terceira pessoa (F3), mineração com as mãos, espada com combo de 3 golpes,
+  27 slots, hotbar, inventário e morte/reinício.
+- Mineração: mira por raycast, botão esquerdo segurado, rachaduras
+  progressivas, partículas, alcance limitado, drop direto no inventário,
+  proteção sob estruturas e duração não instantânea.
+- Árvores: tronco dropa madeira; folhas somem em sequência após o tronco cair.
+- Inventário (E): abre/fecha, libera o cursor, grade 2×2 de craft no topo,
+  clique esquerdo move a pilha e clique direito pega metade / coloca 1 item.
+- Receitas: **Mesa de Trabalho** (4 madeiras nos 4 quadrados) e **Elixir
+  Vital** (1 fungo + 1 essência, sem forma). Sistema pronto para novas receitas.
 - Inimigo: 1 arqueiro com arco, flechas, HP e respawn.
-- Itens: Espada de Madeira, Elixir Vital, Fungo Curativo e Essência Azul.
-- HUD: vida, hotbar, inventário, crafting, prompts e tela de morte.
+- Itens: Espada de Madeira, Elixir Vital, Fungo Curativo, Essência Azul,
+  Madeira, Terra, Pedra e Mesa de Trabalho.
+- HUD: vida, hotbar, inventário/craft, prompts e tela de morte.
 - Ainda **não existe** loop de battle royale (zona, vários jogadores, mapa
   grande, loot distribuído).
 
@@ -52,6 +63,12 @@ loot no chão, zona que fecha e um vencedor.
 | 2026-12-04 | 3D em primeira pessoa no protótipo | base já criada |
 | 2026-12-04 | Estrutura de agentes/planos | continuidade entre harnesses |
 | 2026-12-04 | Estilo Roblox blocky + espada de madeira | direção do usuário |
+| 2026-12-04 | Mundo minerável com `MultiMesh` + um corpo de colisão | menos draw calls e colisão simples |
+| 2026-12-04 | Drop de mineração direto no inventário | evita itens físicos e perda por bug |
+| 2026-12-04 | Craft 2×2 com receitas moldadas e sem forma | mesa usa forma; elixir não |
+| 2026-12-04 | Câmera 1ª pessoa padrão; 3ª com raycast | evita atravessar paredes |
+| 2026-12-04 | Dash sempre para frente, recarga 1,8 s | leitura simples do controle |
+| 2026-12-04 | Combo de 3 golpes com fila de input | combate com ritmo e resposta |
 
 ## Decisões pendentes
 

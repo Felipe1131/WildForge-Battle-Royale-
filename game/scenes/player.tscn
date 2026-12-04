@@ -1,28 +1,74 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=45 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/swing_arc.gd" id="2_arc"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.4
 height = 1.8
 
-[sub_resource type="BoxMesh" id="BoxMesh_arm"]
-size = Vector3(0.14, 0.14, 0.45)
+[sub_resource type="BoxMesh" id="BoxMesh_torso"]
+size = Vector3(0.62, 0.72, 0.34)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shirt"]
+albedo_color = Color(0.16, 0.45, 0.5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_head"]
+size = Vector3(0.5, 0.5, 0.5)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skin"]
-albedo_color = Color(0.95, 0.8, 0.55, 1)
+albedo_color = Color(0.95, 0.8, 0.62, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hair"]
+size = Vector3(0.54, 0.1, 0.54)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hair"]
+albedo_color = Color(0.28, 0.18, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eye"]
+size = Vector3(0.09, 0.09, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eye"]
+albedo_color = Color(0.08, 0.08, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mouth"]
+size = Vector3(0.2, 0.03, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_arm"]
+size = Vector3(0.2, 0.68, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hand"]
+size = Vector3(0.2, 0.16, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_finger"]
+size = Vector3(0.036, 0.13, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_thumb"]
+size = Vector3(0.045, 0.1, 0.045)
+
+[sub_resource type="BoxMesh" id="BoxMesh_leg"]
+size = Vector3(0.24, 0.8, 0.26)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pants"]
+albedo_color = Color(0.18, 0.22, 0.32, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fp_arm"]
+size = Vector3(0.14, 0.14, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fp_finger"]
+size = Vector3(0.03, 0.03, 0.12)
 
 [sub_resource type="BoxMesh" id="BoxMesh_handle"]
-size = Vector3(0.04, 0.16, 0.04)
+size = Vector3(0.05, 0.18, 0.05)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_darkwood"]
 albedo_color = Color(0.38, 0.22, 0.1, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_guard"]
-size = Vector3(0.18, 0.04, 0.06)
+size = Vector3(0.22, 0.05, 0.07)
 
 [sub_resource type="BoxMesh" id="BoxMesh_blade"]
-size = Vector3(0.06, 0.55, 0.025)
+size = Vector3(0.09, 0.6, 0.035)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
 albedo_color = Color(0.72, 0.5, 0.25, 1)
@@ -63,10 +109,19 @@ albedo_color = Color(0.9, 0.22, 0.18, 1)
 size = Vector3(0.12, 0.12, 0.12)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_essencia"]
-albedo_color = Color(0.2, 0.65, 1.0, 1)
+albedo_color = Color(0.2, 0.65, 1, 1)
 emission_enabled = true
-emission = Color(0.2, 0.75, 1.0, 1)
+emission = Color(0.2, 0.75, 1, 1)
 emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_dash"]
+size = Vector3(0.07, 0.07, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dash"]
+albedo_color = Color(0.45, 0.85, 1, 1)
+emission_enabled = true
+emission = Color(0.35, 0.75, 1, 1)
+emission_energy_multiplier = 2.5
 
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_player")
@@ -79,72 +134,282 @@ shape = SubResource("CapsuleShape3D_body")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head"]
+current = true
 fov = 75.0
 
-[node name="InteractRay" type="RayCast3D" parent="Head/Camera3D"]
+[node name="ThirdPersonPivot" type="Node3D" parent="Head"]
+
+[node name="ThirdPersonCamera" type="Camera3D" parent="Head/ThirdPersonPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.2)
+current = false
+fov = 75.0
+
+[node name="InteractRay" type="RayCast3D" parent="Head"]
 target_position = Vector3(0, 0, -3.5)
 collide_with_areas = true
 collide_with_bodies = false
 
-[node name="AttackRay" type="RayCast3D" parent="Head/Camera3D"]
-target_position = Vector3(0, 0, -3.2)
+[node name="MineRay" type="RayCast3D" parent="Head"]
+target_position = Vector3(0, 0, -4.3)
+collide_with_areas = true
+collide_with_bodies = true
 
-[node name="HandPivot" type="Node3D" parent="Head/Camera3D"]
+[node name="FirstPersonRig" type="Node3D" parent="Head"]
+
+[node name="HandPivot" type="Node3D" parent="Head/FirstPersonRig"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, -0.3, -0.45)
 
-[node name="RobloxArm" type="MeshInstance3D" parent="Head/Camera3D/HandPivot"]
+[node name="Arm" type="MeshInstance3D" parent="Head/FirstPersonRig/HandPivot"]
 transform = Transform3D(1, 0, 0, 0, 0.965926, -0.258819, 0, 0.258819, 0.965926, 0.05, -0.05, 0.12)
-mesh = SubResource("BoxMesh_arm")
+mesh = SubResource("BoxMesh_fp_arm")
 surface_material_override/0 = SubResource("StandardMaterial3D_skin")
 
-[node name="HeldItem" type="Node3D" parent="Head/Camera3D/HandPivot"]
+[node name="Fingers" type="Node3D" parent="Head/FirstPersonRig/HandPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, -0.05, -0.3)
+
+[node name="Finger1" type="MeshInstance3D" parent="Head/FirstPersonRig/HandPivot/Fingers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045, 0, -0.06)
+mesh = SubResource("BoxMesh_fp_finger")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="Finger2" type="MeshInstance3D" parent="Head/FirstPersonRig/HandPivot/Fingers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015, 0, -0.06)
+mesh = SubResource("BoxMesh_fp_finger")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="Finger3" type="MeshInstance3D" parent="Head/FirstPersonRig/HandPivot/Fingers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015, 0, -0.06)
+mesh = SubResource("BoxMesh_fp_finger")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="Finger4" type="MeshInstance3D" parent="Head/FirstPersonRig/HandPivot/Fingers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.045, 0, -0.06)
+mesh = SubResource("BoxMesh_fp_finger")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="Thumb" type="MeshInstance3D" parent="Head/FirstPersonRig/HandPivot/Fingers"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107, 0.07, -0.03, 0)
+mesh = SubResource("BoxMesh_fp_finger")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="HeldItem" type="Node3D" parent="Head/FirstPersonRig/HandPivot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.04, -0.1)
 
-[node name="SwordModel" type="Node3D" parent="Head/Camera3D/HandPivot/HeldItem"]
+[node name="SwordModel" type="Node3D" parent="Head/FirstPersonRig/HandPivot/HeldItem"]
 transform = Transform3D(0.965926, 0.183013, 0.183013, -0.258819, 0.683013, 0.683013, 0, -0.707107, 0.707107, 0, 0.08, -0.05)
 
-[node name="Handle" type="MeshInstance3D" parent="Head/Camera3D/HandPivot/HeldItem/SwordModel"]
+[node name="Handle" type="MeshInstance3D" parent="Head/FirstPersonRig/HandPivot/HeldItem/SwordModel"]
 mesh = SubResource("BoxMesh_handle")
 surface_material_override/0 = SubResource("StandardMaterial3D_darkwood")
 
-[node name="Guard" type="MeshInstance3D" parent="Head/Camera3D/HandPivot/HeldItem/SwordModel"]
+[node name="Guard" type="MeshInstance3D" parent="Head/FirstPersonRig/HandPivot/HeldItem/SwordModel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
 mesh = SubResource("BoxMesh_guard")
 surface_material_override/0 = SubResource("StandardMaterial3D_darkwood")
 
-[node name="Blade" type="MeshInstance3D" parent="Head/Camera3D/HandPivot/HeldItem/SwordModel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+[node name="Blade" type="MeshInstance3D" parent="Head/FirstPersonRig/HandPivot/HeldItem/SwordModel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 mesh = SubResource("BoxMesh_blade")
 surface_material_override/0 = SubResource("StandardMaterial3D_wood")
 
-[node name="ElixirModel" type="Node3D" parent="Head/Camera3D/HandPivot/HeldItem"]
+[node name="ElixirModel" type="Node3D" parent="Head/FirstPersonRig/HandPivot/HeldItem"]
 visible = false
 
-[node name="Bottle" type="MeshInstance3D" parent="Head/Camera3D/HandPivot/HeldItem/ElixirModel"]
+[node name="Bottle" type="MeshInstance3D" parent="Head/FirstPersonRig/HandPivot/HeldItem/ElixirModel"]
 mesh = SubResource("CylinderMesh_bottle")
 surface_material_override/0 = SubResource("StandardMaterial3D_elixir")
 
-[node name="Cork" type="MeshInstance3D" parent="Head/Camera3D/HandPivot/HeldItem/ElixirModel"]
+[node name="Cork" type="MeshInstance3D" parent="Head/FirstPersonRig/HandPivot/HeldItem/ElixirModel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 mesh = SubResource("CylinderMesh_cork")
 surface_material_override/0 = SubResource("StandardMaterial3D_darkwood")
 
-[node name="FungoModel" type="Node3D" parent="Head/Camera3D/HandPivot/HeldItem"]
+[node name="FungoModel" type="Node3D" parent="Head/FirstPersonRig/HandPivot/HeldItem"]
 visible = false
 
-[node name="Stem" type="MeshInstance3D" parent="Head/Camera3D/HandPivot/HeldItem/FungoModel"]
+[node name="Stem" type="MeshInstance3D" parent="Head/FirstPersonRig/HandPivot/HeldItem/FungoModel"]
 mesh = SubResource("CylinderMesh_stem")
 surface_material_override/0 = SubResource("StandardMaterial3D_white")
 
-[node name="Cap" type="MeshInstance3D" parent="Head/Camera3D/HandPivot/HeldItem/FungoModel"]
+[node name="Cap" type="MeshInstance3D" parent="Head/FirstPersonRig/HandPivot/HeldItem/FungoModel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 mesh = SubResource("CylinderMesh_cap")
 surface_material_override/0 = SubResource("StandardMaterial3D_fungo")
 
-[node name="EssenciaModel" type="Node3D" parent="Head/Camera3D/HandPivot/HeldItem"]
+[node name="EssenciaModel" type="Node3D" parent="Head/FirstPersonRig/HandPivot/HeldItem"]
 visible = false
 
-[node name="Flower" type="MeshInstance3D" parent="Head/Camera3D/HandPivot/HeldItem/EssenciaModel"]
+[node name="Flower" type="MeshInstance3D" parent="Head/FirstPersonRig/HandPivot/HeldItem/EssenciaModel"]
 transform = Transform3D(0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 0, 0, 1, 0, 0.04, 0)
 mesh = SubResource("BoxMesh_flower")
 surface_material_override/0 = SubResource("StandardMaterial3D_essencia")
+
+[node name="Body" type="Node3D" parent="."]
+visible = false
+
+[node name="Torso" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0)
+mesh = SubResource("BoxMesh_torso")
+surface_material_override/0 = SubResource("StandardMaterial3D_shirt")
+
+[node name="HeadMesh" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+mesh = SubResource("BoxMesh_head")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="Hair" type="MeshInstance3D" parent="Body/HeadMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
+mesh = SubResource("BoxMesh_hair")
+surface_material_override/0 = SubResource("StandardMaterial3D_hair")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Body/HeadMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.04, -0.255)
+mesh = SubResource("BoxMesh_eye")
+surface_material_override/0 = SubResource("StandardMaterial3D_eye")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Body/HeadMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 0.04, -0.255)
+mesh = SubResource("BoxMesh_eye")
+surface_material_override/0 = SubResource("StandardMaterial3D_eye")
+
+[node name="Mouth" type="MeshInstance3D" parent="Body/HeadMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13, -0.255)
+mesh = SubResource("BoxMesh_mouth")
+surface_material_override/0 = SubResource("StandardMaterial3D_eye")
+
+[node name="LeftArmPivot" type="Node3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, 1.42, 0)
+
+[node name="LeftArm" type="MeshInstance3D" parent="Body/LeftArmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.34, 0)
+mesh = SubResource("BoxMesh_arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="LeftHand" type="Node3D" parent="Body/LeftArmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.72, 0)
+
+[node name="Palm" type="MeshInstance3D" parent="Body/LeftArmPivot/LeftHand"]
+mesh = SubResource("BoxMesh_hand")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="Finger1" type="MeshInstance3D" parent="Body/LeftArmPivot/LeftHand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.072, -0.13, 0)
+mesh = SubResource("BoxMesh_finger")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="Finger2" type="MeshInstance3D" parent="Body/LeftArmPivot/LeftHand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024, -0.13, 0)
+mesh = SubResource("BoxMesh_finger")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="Finger3" type="MeshInstance3D" parent="Body/LeftArmPivot/LeftHand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.024, -0.13, 0)
+mesh = SubResource("BoxMesh_finger")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="Finger4" type="MeshInstance3D" parent="Body/LeftArmPivot/LeftHand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.072, -0.13, 0)
+mesh = SubResource("BoxMesh_finger")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="Thumb" type="MeshInstance3D" parent="Body/LeftArmPivot/LeftHand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, -0.04, 0.02)
+mesh = SubResource("BoxMesh_thumb")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="RightArmPivot" type="Node3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, 1.42, 0)
+
+[node name="RightArm" type="MeshInstance3D" parent="Body/RightArmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.34, 0)
+mesh = SubResource("BoxMesh_arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="RightHand" type="Node3D" parent="Body/RightArmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.72, 0)
+
+[node name="Palm" type="MeshInstance3D" parent="Body/RightArmPivot/RightHand"]
+mesh = SubResource("BoxMesh_hand")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="Finger1" type="MeshInstance3D" parent="Body/RightArmPivot/RightHand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.072, -0.13, 0)
+mesh = SubResource("BoxMesh_finger")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="Finger2" type="MeshInstance3D" parent="Body/RightArmPivot/RightHand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024, -0.13, 0)
+mesh = SubResource("BoxMesh_finger")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="Finger3" type="MeshInstance3D" parent="Body/RightArmPivot/RightHand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.024, -0.13, 0)
+mesh = SubResource("BoxMesh_finger")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="Finger4" type="MeshInstance3D" parent="Body/RightArmPivot/RightHand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.072, -0.13, 0)
+mesh = SubResource("BoxMesh_finger")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="Thumb" type="MeshInstance3D" parent="Body/RightArmPivot/RightHand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, -0.04, 0.02)
+mesh = SubResource("BoxMesh_thumb")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="SwordHolder" type="Node3D" parent="Body/RightArmPivot/RightHand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+
+[node name="SwordModel" type="Node3D" parent="Body/RightArmPivot/RightHand/SwordHolder"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+
+[node name="Handle" type="MeshInstance3D" parent="Body/RightArmPivot/RightHand/SwordHolder/SwordModel"]
+mesh = SubResource("BoxMesh_handle")
+surface_material_override/0 = SubResource("StandardMaterial3D_darkwood")
+
+[node name="Guard" type="MeshInstance3D" parent="Body/RightArmPivot/RightHand/SwordHolder/SwordModel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+mesh = SubResource("BoxMesh_guard")
+surface_material_override/0 = SubResource("StandardMaterial3D_darkwood")
+
+[node name="Blade" type="MeshInstance3D" parent="Body/RightArmPivot/RightHand/SwordHolder/SwordModel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("BoxMesh_blade")
+surface_material_override/0 = SubResource("StandardMaterial3D_wood")
+
+[node name="LeftLegPivot" type="Node3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.82, 0)
+
+[node name="LeftLeg" type="MeshInstance3D" parent="Body/LeftLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+mesh = SubResource("BoxMesh_leg")
+surface_material_override/0 = SubResource("StandardMaterial3D_pants")
+
+[node name="RightLegPivot" type="Node3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.82, 0)
+
+[node name="RightLeg" type="MeshInstance3D" parent="Body/RightLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+mesh = SubResource("BoxMesh_leg")
+surface_material_override/0 = SubResource("StandardMaterial3D_pants")
+
+[node name="DashParticles" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.25)
+emitting = false
+amount = 26
+lifetime = 0.35
+local_coords = false
+mesh = SubResource("BoxMesh_dash")
+material_override = SubResource("StandardMaterial3D_dash")
+direction = Vector3(0, 0, 1)
+spread = 22.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 3.0
+initial_velocity_max = 6.0
+scale_amount_min = 0.5
+scale_amount_max = 1.2
+cast_shadow = 0
+
+[node name="SwingArc" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -0.15)
+script = ExtResource("2_arc")
