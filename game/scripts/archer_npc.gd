@@ -24,6 +24,7 @@ var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func _ready() -> void:
 	add_to_group("damageable")
+	add_to_group("protected_above")
 	spawn_position = global_position
 	hp = max_hp
 	_update_hp_label()
