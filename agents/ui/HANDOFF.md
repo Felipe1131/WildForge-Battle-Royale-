@@ -23,7 +23,7 @@ Atualizado: 2026-12-04 · inspeção do protótipo
 
 ## Arquivos e comandos relevantes
 
-- `scripts/hud.gd`, `scenes/hud.tscn`
+- `game/scripts/hud.gd`, `game/scenes/hud.tscn`
 - `plans/active/2026-12-04-fase-1-correcoes-e-render.md`
 
 ## Commits

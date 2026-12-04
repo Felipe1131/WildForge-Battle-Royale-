@@ -1,6 +1,6 @@
 # Conectar e integrar o repositório remoto
 
-- **Status:** active (bloqueado por acesso)
+- **Status:** active (integração feita; push aguardando login)
 - **Dono:** orchestrator
 - **Criado:** 2026-12-04
 - **Atualizado:** 2026-12-04
@@ -13,40 +13,38 @@ o remoto `WildForge-Battle-Royale-`, preservando histórico e contexto.
 ## Contexto
 
 - Remoto: <https://github.com/Felipe1131/WildForge-Battle-Royale->
-- Em 2026-12-04 o GitHub retornou **404/Not Found** e o clone HTTPS pediu
-  credenciais: o repositório está privado ou inacessível nesta máquina.
+- Em 2026-12-04 o repositório foi tornado **público** e confirmado vazio
+  (0 KB, sem refs).
 - Protótipo local: `C:\Users\Melissa\.gemini\antigravity\scratch\HardcoreRoyale3D`
   (Godot 4.7.2, 3D).
-- Repositório de controle: `C:\Users\Melissa\hg-royale` (commit inicial de docs,
-  histórico não relacionado ao remoto).
+- Repositório de controle: `C:\Users\Melissa\hg-royale`.
+- Projeto copiado para `game/` sem `.godot/` no commit `38fe8a9`; Godot headless
+  rodou 120 frames sem erro.
 
 ## Passos
 
-1. Obter acesso: tornar o repositório público temporariamente, configurar
-   credencial (GCM/gh) ou fornecer um ZIP do projeto.
-2. `git fetch origin` e inspecionar a árvore remota.
-3. Definir o layout final: projeto Godot em `game/`; docs e planos na raiz.
-4. Reconciliar históricos (`git rebase origin/main` ou merge com
-   `--allow-unrelated-histories`).
-5. Copiar o projeto Godot para `game/`, excluindo `.godot/`; manter o original
-   intacto até validar.
-6. Commitar e fazer push; testar um clone limpo.
-7. Atualizar `AGENTS.md` e `docs/project.md` com o layout final.
+1. ~~Obter acesso~~ — repo tornado público em 2026-12-04.
+2. ~~`git fetch` e inspecionar o remoto~~ — vazio, sem commits.
+3. ~~Layout final: projeto Godot em `game/`, docs na raiz~~.
+4. ~~Reconciliar históricos~~ — não necessário: remoto vazio.
+5. ~~Copiar o projeto para `game/` sem `.godot/`~~ — feito (`38fe8a9`).
+6. **Commitar e fazer push** — commit local feito; push precisa de credencial.
+7. ~~Atualizar `AGENTS.md` e `docs/project.md` com o layout final~~.
+8. Testar um `git clone` limpo depois do push.
 
 ## Critérios de aceite
 
-- [ ] `git remote -v` aponta para o remoto correto.
-- [ ] Histórico remoto + docs locais no mesmo `main`, sem perder commits.
-- [ ] `game/` contém o projeto Godot e abre no editor.
+- [x] `git remote -v` aponta para o remoto correto.
+- [x] `game/` contém o projeto Godot e abre no editor.
+- [x] Nenhum `.godot/`, build ou segredo commitado.
+- [ ] Push concluído em `main`.
 - [ ] Um `git clone` limpo reproduz o projeto.
-- [ ] Nenhum `.godot/`, build ou segredo commitado.
 
 ## Riscos
 
-- Históricos não relacionados.
-- O remoto pode já conter uma versão diferente do protótipo.
-- Assets binários grandes; avaliar Git LFS se necessário.
+- Credencial do GitHub expira ou é revogada; nesse caso repetir o login do GCM.
+- Assets binários grandes no futuro; avaliar Git LFS se necessário.
 
 ## Resultado
 
-Pendente.
+Pendente: falta apenas o `git push -u origin main`.

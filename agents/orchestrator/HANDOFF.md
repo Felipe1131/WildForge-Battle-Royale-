@@ -1,27 +1,29 @@
 # Handoff — Orchestrator
 
-Atualizado: 2026-12-04 · inspeção do protótipo + planos
+Atualizado: 2026-12-04 · projeto integrado em `game/`
 
 ## Estado atual
 
-- Repositório de controle com `AGENTS.md`, agentes, planos e workbench.
-- Protótipo Godot 4.7.2 encontrado em
-  `C:\Users\Melissa\.gemini\antigravity\scratch\HardcoreRoyale3D` (3D FPS).
-- Verificação headless de 240 frames sem erro de script.
-- Remoto `WildForge-Battle-Royale-` adicionado, mas inacessível: GitHub retorna
-  404/privado e não há credencial local.
+- Protótipo Godot 4.7.2 copiado para `game/` (sem `.godot/`), commit `38fe8a9`.
+- `game/README.md` documenta como rodar, controles e estrutura.
+- Godot headless validou `game/` por 120 frames sem erro de script.
+- Repositório remoto está **público e vazio**; `origin` configurado.
+- **Push pendente de credencial**: `git push` pede usuário/senha do GitHub.
+  Login do GCM pelo navegador foi iniciado; aguardando autorização do usuário.
 
 ## Próximos passos
 
-1. Obter acesso ao remoto (público temporário, credencial ou ZIP).
-2. Integrar o projeto em `game/` e reconciliar os históricos.
-3. Iniciar a fase 1: QA de bugs + profiling de render.
-4. Aguardar o usuário avisar sobre os assets/Forge2D.
+1. Concluir o push (`git push -u origin main`) após o login no navegador.
+2. Mover o plano de integração para `plans/done/` com resultado.
+3. Validar um `git clone` limpo.
+4. Iniciar a fase 1: QA de bugs + profiling de render.
+5. Aguardar o usuário avisar sobre os assets/Forge2D.
 
 ## Bloqueios / riscos
 
-- Acesso ao repositório remoto.
+- Credencial do GitHub (push).
 - Definição do fluxo do Forge2D.
+- Assets do usuário ainda não entregues (pasta `game/assets/` pronta).
 
 ## Arquivos e comandos relevantes
 
@@ -30,9 +32,13 @@ Atualizado: 2026-12-04 · inspeção do protótipo + planos
 - `plans/active/2026-12-04-fase-1-correcoes-e-render.md`
 - `plans/active/2026-12-04-identidade-visual-e-assets.md`
 - `workbench/2026-12-04-inspecao-prototipo.md`
-- `git remote -v`, `git log --oneline --graph -10`
+- `game/project.godot`
+- Godot: `Godot_v4.7.2-stable_win64_console.exe --headless --path game --quit-after 120`
+- `git status`, `git log --oneline --graph -10`
 
 ## Commits
 
 - `d202da7` — bootstrap da estrutura
-- commit de planos da fase 1 (ver `git log`)
+- `69917e1` — planos da fase 1 e integração remota
+- `e19dd02` — estrutura de assets
+- `38fe8a9` — integra o protótipo Godot em `game/`

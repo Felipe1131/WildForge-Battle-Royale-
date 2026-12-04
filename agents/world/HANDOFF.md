@@ -23,7 +23,7 @@ Atualizado: 2026-12-04 · inspeção do protótipo
 
 ## Arquivos e comandos relevantes
 
-- `scenes/main.tscn`
+- `game/scenes/main.tscn`
 - `plans/active/2026-12-04-fase-1-correcoes-e-render.md`
 - `workbench/2026-12-04-inspecao-prototipo.md`
 

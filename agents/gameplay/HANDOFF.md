@@ -29,9 +29,9 @@ Atualizado: 2026-12-04 · inspeção do protótipo
 
 ## Arquivos e comandos relevantes
 
-- `scripts/player.gd`, `scripts/inventory.gd`, `scripts/archer_npc.gd`,
-  `scripts/arrow.gd`, `scripts/collectible.gd`
-- `scenes/main.tscn`, `scenes/player.tscn`, `scenes/archer_npc.tscn`
+- `game/scripts/player.gd`, `game/scripts/inventory.gd`, `game/scripts/archer_npc.gd`,
+  `game/scripts/arrow.gd`, `game/scripts/collectible.gd`
+- `game/scenes/main.tscn`, `game/scenes/player.tscn`, `game/scenes/archer_npc.tscn`
 - `plans/active/2026-12-04-fase-1-correcoes-e-render.md`
 
 ## Commits

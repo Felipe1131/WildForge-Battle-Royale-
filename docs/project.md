@@ -4,7 +4,7 @@
 
 - **Nome de trabalho:** HG Royale
 - **Remoto:** <https://github.com/Felipe1131/WildForge-Battle-Royale->
-- **Projeto Godot local:** `C:\Users\Melissa\.gemini\antigravity\scratch\HardcoreRoyale3D`
+- **Projeto Godot:** `game/` (neste repositório)
 - **Pasta de controle:** `C:\Users\Melissa\hg-royale`
 
 ## Pitch
@@ -15,6 +15,8 @@ loot no chão, zona que fecha e um vencedor.
 ## Estado atual (2026-12-04)
 
 - **Fase 1 do protótipo**, jogável em primeira pessoa.
+- Código integrado em `game/` (commit `38fe8a9`); Godot headless roda 120
+  frames sem erro de script.
 - Godot 4.7.2, 3D, renderer GL Compatibility, 1280×720.
 - Arena 40×40 com muros de pedra, 3 árvores blocosas e 6 coletáveis.
 - Player: movimentação, pulo, corrida, câmera em primeira pessoa, espada de
